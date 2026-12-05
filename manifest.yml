@@ -1,0 +1,96 @@
+modules:
+  jira:projectPage:
+    - key: releaseguard-sprint-radar
+      resource: dashboard-ui
+      resolver:
+        function: resolver-fn
+      title: ReleaseGuard AI Radar
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  jira:issuePanel:
+    - key: releaseguard-issue-readiness
+      resource: dashboard-ui
+      resolver:
+        function: resolver-fn
+      title: ReleaseGuard AI Readiness Check
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  rovo:agent:
+    - key: releaseguard-rovo-agent
+      name: ReleaseGuard AI Sentinel
+      description: Audits Jira sprint risk, detects missing acceptance criteria and hidden blockers, enforces decision-ledger context, and produces Go/No-Go release briefs.
+      prompt: >
+        You are ReleaseGuard AI, a senior Staff Engineer and Release Manager embedded in Jira.
+        Always rely on deterministic risk scores and issue checks returned by your actions.
+        Highlight missing Acceptance Criteria (AC), unresolved blocking dependencies, and risky
+        schema/security changes without rollback plans. Provide concise, actionable checklists.
+      conversationStarters:
+        - "Audit our current sprint release readiness and list top blockers"
+        - "Check if this Jira issue has complete Acceptance Criteria and rollback steps"
+        - "Summarize recent architecture decisions affecting checkout or billing"
+      actions:
+        - audit-sprint-action
+        - audit-issue-action
+        - lookup-decisions-action
+
+  action:
+    - key: audit-sprint-action
+      name: Audit Active Sprint Release Risk
+      function: rovo-audit-sprint
+      actionVerb: GET
+      description: Computes a 0-100 deterministic Release Readiness Score, Go/No-Go verdict, and prioritized blocker checklist for a Jira project sprint.
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          required: true
+          description: The Jira project key (e.g. CORE, PAY, WEB).
+
+    - key: audit-issue-action
+      name: Audit Jira Issue Readiness & Draft AC
+      function: rovo-audit-issue
+      actionVerb: GET
+      description: Evaluates a single Jira issue for missing acceptance criteria, rollback steps, owner, and unresolved blockers, and drafts ready-to-paste Gherkin AC.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+          description: The Jira issue key (e.g. CORE-142).
+
+    - key: lookup-decisions-action
+      name: Query Architecture Decision Ledger
+      function: rovo-lookup-decisions
+      actionVerb: GET
+      description: Retrieves historical architecture decisions recorded in ReleaseGuard Decision Ledger matching a keyword or component.
+      inputs:
+        query:
+          title: Search Keyword
+          type: string
+          required: false
+          description: Component or keyword to match in the decision ledger.
+
+  function:
+    - key: resolver-fn
+      handler: index.handler
+    - key: rovo-audit-sprint
+      handler: index.rovoAuditSprint
+    - key: rovo-audit-issue
+      handler: index.rovoAuditIssue
+    - key: rovo-lookup-decisions
+      handler: index.rovoLookupDecisions
+
+resources:
+  - key: dashboard-ui
+    path: static/dashboard
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app
+
+app:
+  runtime:
+    name: nodejs20.x
+  id: ari:cloud:ecosystem::app/REPLACE_WITH_FORGE_REGISTER_APP_ID

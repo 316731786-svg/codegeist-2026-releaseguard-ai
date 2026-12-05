@@ -1,0 +1,15 @@
+{
+  "name": "codegeist-2026-releaseguard-ai",
+  "version": "1.0.0",
+  "description": "ReleaseGuard AI — Jira Sprint Risk Radar, Rovo Readiness Coach & Native MCP Context Server (Codegeist 2026)",
+  "type": "module",
+  "scripts": {
+    "demo": "node demo-server.js",
+    "mcp": "node mcp-server/index.js",
+    "test": "node test/releaseguard.test.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
