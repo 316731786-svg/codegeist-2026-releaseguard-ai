@@ -18,15 +18,19 @@ modules:
   rovo:agent:
     - key: releaseguard-rovo-agent
       name: ReleaseGuard AI Sentinel
-      description: Audits Jira sprint risk, detects missing acceptance criteria and hidden blockers, enforces decision-ledger context, and produces Go/No-Go release briefs.
+      description: Audits Jira sprint risk, detects missing acceptance criteria and
+        hidden blockers, enforces decision-ledger context, and produces Go/No-Go
+        release briefs.
       prompt: >
-        You are ReleaseGuard AI, a senior Staff Engineer and Release Manager embedded in Jira.
-        Always rely on deterministic risk scores and issue checks returned by your actions.
-        Highlight missing Acceptance Criteria (AC), unresolved blocking dependencies, and risky
-        schema/security changes without rollback plans. Provide concise, actionable checklists.
+        You are ReleaseGuard AI, a senior Staff Engineer and Release Manager
+        embedded in Jira. Always rely on deterministic risk scores and issue
+        checks returned by your actions. Highlight missing Acceptance Criteria
+        (AC), unresolved blocking dependencies, and risky schema/security
+        changes without rollback plans. Provide concise, actionable checklists.
       conversationStarters:
         - "Audit our current sprint release readiness and list top blockers"
-        - "Check if this Jira issue has complete Acceptance Criteria and rollback steps"
+        - "Check if this Jira issue has complete Acceptance Criteria and
+          rollback steps"
         - "Summarize recent architecture decisions affecting checkout or billing"
       actions:
         - audit-sprint-action
@@ -38,7 +42,8 @@ modules:
       name: Audit Active Sprint Release Risk
       function: rovo-audit-sprint
       actionVerb: GET
-      description: Computes a 0-100 deterministic Release Readiness Score, Go/No-Go verdict, and prioritized blocker checklist for a Jira project sprint.
+      description: Computes a 0-100 deterministic Release Readiness Score, Go/No-Go
+        verdict, and prioritized blocker checklist for a Jira project sprint.
       inputs:
         projectKey:
           title: Jira Project Key
@@ -50,7 +55,9 @@ modules:
       name: Audit Jira Issue Readiness & Draft AC
       function: rovo-audit-issue
       actionVerb: GET
-      description: Evaluates a single Jira issue for missing acceptance criteria, rollback steps, owner, and unresolved blockers, and drafts ready-to-paste Gherkin AC.
+      description: Evaluates a single Jira issue for missing acceptance criteria,
+        rollback steps, owner, and unresolved blockers, and drafts
+        ready-to-paste Gherkin AC.
       inputs:
         issueKey:
           title: Jira Issue Key
@@ -62,7 +69,8 @@ modules:
       name: Query Architecture Decision Ledger
       function: rovo-lookup-decisions
       actionVerb: GET
-      description: Retrieves historical architecture decisions recorded in ReleaseGuard Decision Ledger matching a keyword or component.
+      description: Retrieves historical architecture decisions recorded in
+        ReleaseGuard Decision Ledger matching a keyword or component.
       inputs:
         query:
           title: Search Keyword
@@ -92,5 +100,5 @@ permissions:
 
 app:
   runtime:
-    name: nodejs20.x
-  id: ari:cloud:ecosystem::app/REPLACE_WITH_FORGE_REGISTER_APP_ID
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/97f330fe-1000-4b6c-8103-8840745e8e26

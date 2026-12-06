@@ -29,9 +29,9 @@
 
     <section class="hero-grid">
       <div class="panel gauge-card">
-        <div class="panel-label" style="width:100%;">
+        <div class="panel-label">
           <span>Release Readiness</span>
-          <span id="releaseDateTag" style="color:#7dd3fc;">—</span>
+          <span id="releaseDateTag" class="text-mcp">—</span>
         </div>
         <div class="gauge-wrap">
           <svg viewBox="0 0 176 176">
@@ -39,21 +39,21 @@
             <circle id="gaugeCircle" class="gauge-fill" cx="88" cy="88" r="74" stroke="#f43f5e" stroke-dasharray="464.95" stroke-dashoffset="464.95"></circle>
           </svg>
           <div class="gauge-center">
-            <div id="gaugeScore" class="gauge-score">—</div>
+            <div id="gaugeScore" class="gauge-score text-hold">—</div>
             <div class="gauge-sub">out of 100</div>
           </div>
         </div>
         <div class="kpi-mini-row">
-          <div class="kpi-mini"><strong id="cntCritical" style="color:#fb7185;">0</strong><span>Critical</span></div>
-          <div class="kpi-mini"><strong id="cntWarning" style="color:#fbbf24;">0</strong><span>Warning</span></div>
-          <div class="kpi-mini"><strong id="cntReady" style="color:#34d399;">0</strong><span>Ready</span></div>
+          <div class="kpi-mini"><strong id="cntCritical" class="text-hold">0</strong><span>Critical</span></div>
+          <div class="kpi-mini"><strong id="cntWarning" class="text-caution">0</strong><span>Warning</span></div>
+          <div class="kpi-mini"><strong id="cntReady" class="text-go">0</strong><span>Ready</span></div>
         </div>
       </div>
 
       <div class="panel">
         <div class="panel-label">
           <span>Deterministic Guardrail Coverage</span>
-          <span style="color:var(--dim);">Zero-Hallucination Rules</span>
+          <span class="text-dim">Zero-Hallucination Rules</span>
         </div>
         <div id="coverageBars"></div>
       </div>
@@ -61,7 +61,7 @@
       <div class="panel">
         <div class="panel-label">
           <span>Today's Tactical Action Queue</span>
-          <span style="color:#c7d2fe;">Prioritized</span>
+          <span class="text-rovo">Prioritized</span>
         </div>
         <div id="tacticalList" class="tactical-list"></div>
       </div>
@@ -82,7 +82,7 @@
       <div class="graph-box">
         <div class="panel-label">
           <span>Unresolved Upstream Release Blockers</span>
-          <span style="color:#fb7185;">Critical Path Highlight</span>
+          <span class="text-hold">Critical Path Highlight</span>
         </div>
         <div id="blockerGraph"></div>
       </div>
@@ -93,7 +93,7 @@
         <div class="panel">
           <div class="panel-label">
             <span>Architecture Decision Ledger</span>
-            <span style="color:#7dd3fc;">Synced to Rovo &amp; MCP</span>
+            <span class="text-mcp">Synced to Rovo &amp; MCP</span>
           </div>
           <input id="adrSearch" type="text" placeholder="Filter ADRs by issue, component, or rationale..." />
           <div id="adrList"></div>
@@ -105,7 +105,7 @@
           <input id="adrTitle" type="text" placeholder="Decision Title" />
           <textarea id="adrRationale" rows="4" placeholder="Why was this architecture decision chosen? External AI coding agents (Cursor / Claude Code) will query this via MCP before writing code."></textarea>
           <input id="adrOwner" type="text" placeholder="Owner / Approver" value="Staff Architecture Guild" />
-          <button id="addAdrBtn" class="btn-primary" style="width:100%;">Save to Decision Ledger &amp; Sync MCP</button>
+          <button id="addAdrBtn" class="btn-primary btn-full">Save to Decision Ledger &amp; Sync MCP</button>
         </div>
       </div>
     </section>
@@ -117,10 +117,10 @@
             <span>Simulate External AI Client (Cursor / Claude Code)</span>
             <span class="pill pill-mcp">JSON-RPC 2.0</span>
           </div>
-          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">
+          <p class="mcp-desc">
             Test how external AI coding agents query ReleaseGuard AI's native MCP tools before writing or shipping code.
           </p>
-          <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="mcp-btn-stack">
             <button class="btn-ghost mcp-trigger" data-tool="get_sprint_risk_radar">▶ tools/call: get_sprint_risk_radar(projectKey="PAY")</button>
             <button class="btn-ghost mcp-trigger" data-tool="audit_issue_readiness" data-issue="PAY-401">▶ tools/call: audit_issue_readiness(issueKey="PAY-401")</button>
             <button class="btn-ghost mcp-trigger" data-tool="audit_issue_readiness" data-issue="PAY-409">▶ tools/call: audit_issue_readiness(issueKey="PAY-409")</button>

@@ -43,7 +43,13 @@ Most production outages don't happen because engineers forgot how to write code 
 
 ---
 
-## 四、上线 Atlassian Cloud 拿奖 10 分钟清单（等你在线执行）
-1. 免费注册 Atlassian Developer 账号与免费 Jira Cloud 沙盒站（https://developer.atlassian.com/）。
-2. 在本目录运行 `npm install -g @forge/cli` → `forge login` → `forge register` → `forge deploy` → `forge install`。
-3. 录 3 分钟视频上传 YouTube（Unlisted/Public），连同 GitHub 仓库地址提交至 https://codegeist2026.devpost.com/（12 月 22 日前）。
+## 四、Atlassian Cloud 实测部署凭证 & 拿奖最后一步清单
+- **GitHub 开源仓库**：`https://github.com/316731786-svg/codegeist-2026-releaseguard-ai`
+- **Atlassian Forge App ID**：`ari:cloud:ecosystem::app/97f330fe-1000-4b6c-8103-8840745e8e26`（Developer Space：`ReleaseGuard Studio`）
+- **云端部署状态**：✅ `development` 与 `production`（v2.0.0）均已通过 `forge lint`（0 报错）并成功部署，已获官方 **Runs on Atlassian** 资格认证！
+- **已安装 Jira Cloud 测试站点**：`https://316731786.atlassian.net`（Installation ID：`2a10efbb-939c-4b88-95a6-c857b959ea24`）
+- **评委分享安装链接生成后台**：`https://developer.atlassian.com/console/myapps/97f330fe-1000-4b6c-8103-8840745e8e26/manage/distribution`
+
+### 仅剩最后 1 步即可交卷参赛（12 月 22 日前）：
+1. 按上方「三、3 分钟高分参赛视频逐秒分镜脚本」录屏 3 分钟（直接在 `https://316731786.atlassian.net` 的 ReleaseGuard AI Radar 页面或本地 `http://localhost:3099` 录均可）并上传 YouTube（设为 Public 或 Unlisted）。
+2. 打开 `https://codegeist2026.devpost.com/`，粘贴上方标题、简介、Story、YouTube 链接、GitHub 仓库链接及 Distribution 分享安装链接，提交即可冲击 `$120,000` 奖池！
